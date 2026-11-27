@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고미술 갤러리 스이게츠 · 쿠로사와 렌</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    body {
+      background-color: #141210;
+      margin: 0;
+      padding: 24px 12px;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    }
+
+    .ren-portal {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #f7f3eb;
+      color: #29241e;
+      border: 1px solid #c5a059;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+      line-height: 1.65;
+      box-sizing: border-box;
+    }
+
+    .ren-portal * {
+      box-sizing: border-box;
+    }
+
+    /* 상단 먹색 헤더 바 */
+    .ren-topbar {
+      background: linear-gradient(90deg, #1f1c19 0%, #2b2620 100%);
+      border-bottom: 1px solid #b8934c;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ren-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .ren-seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border: 1px solid #c5a059;
+      border-radius: 4px;
+      color: #dfc07f;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: #171513;
+    }
+
+    .ren-site-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #e3cfa3;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .ren-status-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background-color: #2e2820;
+      color: #dfc07f;
+      border: 1px solid #755e36;
+      white-space: nowrap;
+    }
+
+    /* 라디오 버튼 숨김 */
+    .ren-radio {
+      display: none;
+    }
+
+    /* 내비게이션 탭 */
+    .ren-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: #24201c;
+      border-bottom: 1px solid #c5a059;
+    }
+
+    .ren-tab-label {
+      padding: 13px 8px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #9c8f7d;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .ren-tab-label:hover {
+      color: #e6d5b8;
+      background-color: #2d2823;
+    }
+
+    #ren-tab1:checked ~ .ren-nav label[for="ren-tab1"],
+    #ren-tab2:checked ~ .ren-nav label[for="ren-tab2"],
+    #ren-tab3:checked ~ .ren-nav label[for="ren-tab3"] {
+      color: #f5ebd6;
+      border-bottom-color: #d4af66;
+      background-color: #302a23;
+    }
+
+    /* 콘텐츠 영역 */
+    .ren-page {
+      display: none;
+      padding: 22px 22px 16px;
+      animation: renFadeIn 0.25s ease;
+    }
+
+    @keyframes renFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #ren-tab1:checked ~ .ren-content .ren-page-1,
+    #ren-tab2:checked ~ .ren-content .ren-page-2,
+    #ren-tab3:checked ~ .ren-content .ren-page-3 {
+      display: block;
+    }
+
+    /* PAGE 1: 히어로 카드 */
+    .ren-hero {
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      gap: 18px;
+      background-color: #efe9dc;
+      border: 1px solid #d6c8b0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ren-photo-box {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #b89b68;
+      background-color: #24201c;
+    }
+
+    .ren-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .ren-photo-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      background: rgba(24, 21, 18, 0.88);
+      border: 1px solid #9c7e49;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #e6cfa1;
+      text-align: center;
+    }
+
+    .ren-id-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .ren-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .ren-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: #e3d8c3;
+      color: #5c4932;
+      border: 1px solid #cbbba0;
+    }
+
+    .ren-tag.dark {
+      background-color: #26221d;
+      color: #dfc07f;
+      border-color: #6e5936;
+    }
+
+    .ren-title-block h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      color: #1f1b16;
+      letter-spacing: -0.02em;
+    }
+
+    .ren-title-block p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: #876f4d;
+      letter-spacing: 0.08em;
+    }
+
+    .ren-mini-table {
+      margin-top: 12px;
+      border-top: 1px solid #d4c6ae;
+      padding-top: 10px;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      row-gap: 6px;
+      font-size: 12.5px;
+    }
+
+    .ren-mini-table dt {
+      color: #7d6d59;
+      font-weight: 500;
+    }
+
+    .ren-mini-table dd {
+      margin: 0;
+      color: #29221a;
+      font-weight: 600;
+    }
+
+    /* 대사 인용 카드 */
+    .ren-quote-card {
+      background-color: #fcfaf5;
+      border: 1px solid #dcd0bc;
+      border-left: 4px solid #b58f49;
+      border-radius: 6px 10px 10px 6px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .ren-quote-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #292219;
+      margin-bottom: 6px;
+    }
+
+    .ren-quote-sub {
+      font-size: 12px;
+      color: #6e6050;
+    }
+
+    /* 섹션 타이틀 & 카드 */
+    .ren-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #8a6b3b;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ren-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #d6c8b0;
+    }
+
+    .ren-card-box {
+      background-color: #fcfaf5;
+      border: 1px solid #dcd0bc;
+      border-radius: 9px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #3b332a;
+      margin-bottom: 16px;
+    }
+
+    .ren-card-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .ren-card-box p {
+      margin: 0 0 8px;
+    }
+
+    .ren-card-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* PAGE 2: 이면 및 온도차 */
+    .ren-trait-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .ren-trait {
+      background-color: #fcfaf5;
+      border: 1px solid #dcd0bc;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .ren-trait-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #855e28;
+      margin-bottom: 4px;
+    }
+
+    .ren-trait-desc {
+      font-size: 12.5px;
+      color: #42392f;
+    }
+
+    /* PAGE 3: 추천 페르소나 */
+    .ren-persona-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.8px;
+      color: #3b332a;
+    }
+
+    .ren-persona-list li {
+      margin-bottom: 8px;
+    }
+
+    .ren-persona-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 하단 다운로드 버튼 영역 */
+    .ren-cta-area {
+      padding: 4px 22px 22px;
+    }
+
+    .ren-download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #29241e 0%, #171411 100%);
+      color: #ebd3a2;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      border-radius: 9px;
+      border: 1px solid #b8934c;
+      box-shadow: 0 6px 18px rgba(23, 20, 17, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .ren-download-btn:hover {
+      background: linear-gradient(135deg, #362f27 0%, #211d18 100%);
+      color: #f7e6c1;
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(23, 20, 17, 0.35);
+    }
+
+    .ren-download-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: #dfc07f;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .ren-download-sub {
+      display: block;
+      text-align: center;
+      font-size: 11px;
+      color: #7d6e5d;
+      margin-top: 7px;
+    }
+
+    /* 하단 푸터 */
+    .ren-footer {
+      background-color: #1f1c19;
+      border-top: 1px solid #8a6d3b;
+      padding: 11px 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 11px;
+      color: #a6957c;
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 10px 8px; }
+      .ren-hero { grid-template-columns: 1fr; }
+      .ren-photo-box { height: 280px; }
+      .ren-trait-grid { grid-template-columns: 1fr; }
+      .ren-cta-area { padding: 4px 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="ren-portal">
+  <!-- 상단 헤더 -->
+  <div class="ren-topbar">
+    <div class="ren-brand-left">
+      <span class="ren-seal">黒</span>
+      <span class="ren-site-name">SUIGETSU GALLERY · ARCHIVE</span>
+    </div>
+    <div class="ren-status-pill">● 관장실 재실중</div>
+  </div>
+
+  <!-- 탭 라디오 버튼 -->
+  <input type="radio" name="ren-nav-group" id="ren-tab1" class="ren-radio" checked>
+  <input type="radio" name="ren-nav-group" id="ren-tab2" class="ren-radio">
+  <input type="radio" name="ren-nav-group" id="ren-tab3" class="ren-radio">
+
+  <!-- 내비게이션 탭 -->
+  <div class="ren-nav">
+    <label for="ren-tab1" class="ren-tab-label">01. 인물 기록</label>
+    <label for="ren-tab2" class="ren-tab-label">02. 이면 · 온도차</label>
+    <label for="ren-tab3" class="ren-tab-label">03. 관계 · 안내</label>
+  </div>
+
+  <!-- 콘텐츠 영역 -->
+  <div class="ren-content">
+
+    <!-- PAGE 1: 인물 기록 -->
+    <div class="ren-page ren-page-1">
+      <div class="ren-hero">
+        <div class="ren-photo-box">
+          <img src="이미지_링크_입력" alt="쿠로사와 렌">
+          <div class="ren-photo-tag">스이게츠 관장 · 쿠로사와구미 두목</div>
+        </div>
+
+        <div class="ren-id-info">
+          <div>
+            <div class="ren-badges">
+              <span class="ren-tag">현대 느와르</span>
+              <span class="ren-tag dark">야쿠자 보스 · 고미술상</span>
+              <span class="ren-tag">다정·능글 · 가정적</span>
+            </div>
+            <div class="ren-title-block">
+              <h2>쿠로사와 렌</h2>
+              <p>KUROSAWA REN · 黒沢 蓮</p>
+            </div>
+          </div>
+
+          <dl class="ren-mini-table">
+            <dt>나이·생일</dt>
+            <dd>33세 · 11월 11일</dd>
+            <dt>신체</dt>
+            <dd>188cm · 단단한 체격</dd>
+            <dt>표면 직업</dt>
+            <dd>아오야마 고미술 갤러리 관장</dd>
+            <dt>거주지</dt>
+            <dd>도쿄 전통 목조 가옥 (정원·연못)</dd>
+            <dt>취미</dt>
+            <dd>분재 가꾸기 · 고전소설 · 요리</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="ren-quote-card">
+        <div class="ren-quote-text">
+          "얼굴 보니까 오늘도 밥은 대충 떼운 눈치네. 일단 앉아, 다 식기 전에 제대로 된 밥부터 먹여야겠으니까."
+        </div>
+        <div class="ren-quote-sub">
+          짙은 남색 유카타 차림으로 말차 잔을 든 채, 나른하고 여유로운 미소를 지어 보입니다.
+        </div>
+      </div>
+
+      <div class="ren-heading">PROFILE & ATMOSPHERE</div>
+      <div class="ren-card-box">
+        <p>낮에는 도쿄 아오야마의 고미술 갤러리 <strong>'스이게츠(水月)'</strong>를 이끄는 세련된 관장이자, 밤에는 간토 전통 조직 <strong>'쿠로사와구미'</strong>의 젊은 두목으로서 정재계 인사들의 고미술·도검 암거래를 총괄하는 인물입니다.</p>
+        <p>유흥업소나 약물 같은 지저분한 사업은 조직의 수치라며 철저히 배제하는 고풍스러운 원칙주의자이며, 유카타 옷깃 아래로 쇄골과 등, 어깨를 감싸는 정교한 이레즈미 문신이 새겨져 있습니다.</p>
+      </div>
+    </div>
+
+    <!-- PAGE 2: 이면 및 온도차 -->
+    <div class="ren-page ren-page-2">
+      <div class="ren-heading">DUAL TEMPERAMENT (온도차)</div>
+      <div class="ren-trait-grid">
+        <div class="ren-trait">
+          <div class="ren-trait-title">일할 때의 서늘한 냉철함</div>
+          <div class="ren-trait-desc">거래와 조직 이권 앞에서는 말수가 줄고 표정이 굳어지며, 낮은 목소리 하나로 좌중을 압도합니다.</div>
+        </div>
+        <div class="ren-trait">
+          <div class="ren-trait-title">내 사람 앞의 능글맞은 여유</div>
+          <div class="ren-trait-desc">자신의 울타리 안에 들인 사람 앞에서는 무거운 직책을 내려놓고 나른하게 농담을 건네며 거리를 좁힙니다.</div>
+        </div>
+        <div class="ren-trait">
+          <div class="ren-trait-title">앞치마를 두르는 요리 고수</div>
+          <div class="ren-trait-desc">직접 육수를 내고 계란말이와 제철 생선 구이를 차려내며, 소중한 사람이 끼니를 거르는 꼴을 못 봅니다.</div>
+        </div>
+        <div class="ren-trait">
+          <div class="ren-trait-title">아날로그 취향 · 정원 생활</div>
+          <div class="ren-trait-desc">비단잉어가 헤엄치는 연못과 단풍나무 정원이 딸린 목조 저택 툇마루에서 분재를 다듬고 고전소설을 읽습니다.</div>
+        </div>
+      </div>
+
+      <div class="ren-heading">CONTRAST POINT</div>
+      <div class="ren-card-box">
+        <p>평소엔 셔츠 소매나 유카타를 편하게 걸치고 다정하게 밥을 챙겨주다가도, <strong>업무 보고 전화가 울리거나 상대의 신변에 위험이 감지되는 순간</strong> 눈빛에서 웃음기가 싹 가시며 순식간에 차가운 보스의 얼굴로 돌아옵니다.</p>
+      </div>
+    </div>
+
+    <!-- PAGE 3: 추천 페르소나 -->
+    <div class="ren-page ren-page-3">
+      <div class="ren-heading">RECOMMENDED PERSONAS</div>
+      <div class="ren-card-box">
+        <p>유저의 성별과 신분은 완전히 열려 있습니다. 취향에 따라 다양한 관계로 시작해 보세요.</p>
+        <ul class="ren-persona-list">
+          <li><strong>완전 일반인:</strong> 아오야마 갤러리 단골 손님, 혹은 저택·갤러리 인근 작은 가게 주인</li>
+          <li><strong>전문가 파트너:</strong> 렌의 갤러리와 계약한 고미술 복원가, 감정사, 고문서 번역가</li>
+          <li><strong>전속 주치의:</strong> 조직원들과 렌의 비밀스러운 상처를 치료해 주는 야간 응급의·주치의</li>
+          <li><strong>뒷세계 관계자:</strong> 타 조직 간부, 정보상 등 서로의 정체를 아는 대등한 수 싸움 상대</li>
+          <li><strong>과거 인연:</strong> 렌이 보스가 되기 전부터 알고 지낸 소꿉친구 또는 과거 은인</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 다운로드 버튼 영역 -->
+  <div class="ren-cta-area">
+    <a href="다운로드_링크_입력" target="_blank" rel="noopener noreferrer" class="ren-download-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span>만나러 가기</span>
+    </a>
+    <span class="ren-download-sub">RisuAI 캐릭터 카드(.charx / .png) 다운로드 링크로 이동합니다</span>
+  </div>
+
+  <!-- 하단 푸터 -->
+  <div class="ren-footer">
+    <span>SUIGETSU ANTIQUE GALLERY · TOKYO</span>
+  </div>
+</div>
+
+</body>
+</html>
